@@ -4,10 +4,14 @@
 Ingests DraftKings DFS data (salary/results, projections, ranked lineups) into a local SQLite analytics DB (`data/analytics.db`) for DFS modeling, crosswalks DK players to the ops DB, and reconciles `actual_fpts` against ops box scores. The analytics DB is this project's output; the ops DB (`bigdataball-data`'s) is a read-only data dependency.
 
 ## Status
-- R-1 in progress (branch `chore/R-1-repo-standardization`): uv, Python 3.14, ruff + pytest CI, shared files from nba-dfs-devkit.
+- R-1 done.
+  - uv (`.venv`, `uv.lock`) and Python 3.14.
+  - ruff + pytest CI.
+  - Shared Claude config comes from nba-dfs-devkit; don't edit shared files here.
+  - Status lives in [plans/README.md](plans/README.md).
 - Phases 0–6 done; Phase 6 (ops reconciliation) merged 2026-09-07. Next phase not yet chosen.
 - Still open: 2026-01-25 DAL/MIL (36 rows, `no_ops_game`, Jonny investigating) · `dk_unscored`'s cause · orchestrator wiring of `reconcile`.
-- Status table: [plans/README.md](plans/README.md). Phase results, decisions and review lessons: [docs/STATUS-HISTORY.md](docs/STATUS-HISTORY.md).
+- Phase results, decisions and review lessons: [docs/STATUS-HISTORY.md](docs/STATUS-HISTORY.md).
 
 ## Commands
 - `uv sync` — install into `.venv` from `uv.lock` (runtime + dev tools).
