@@ -33,3 +33,10 @@ dbhub.toml
 .env
 
 .gemini/styleguide.md
+
+# >>> shared
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+.venv/
+venv/
+data/
+# <<< shared
