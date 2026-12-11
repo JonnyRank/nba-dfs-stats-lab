@@ -1,20 +1,18 @@
-# Why this exists.
+# Managed by nba-dfs-devkit — edit there, then run sync.py
 #
-# Three review rounds on PR #11 — the Claude reviewer twice and CodeRabbit once —
-# and not one of them could execute `pytest` or `ruff`: uv isn't on the runner's
-# PATH for those jobs and direct python3 calls need an approval they don't hold.
-# Every "349 tests, ruff clean" claim on that PR was therefore unverified by
-# anybody but the author. This job makes green a fact.
-#
-# Deliberately separate from the reviewer workflows in claude-auto-pr-once.yml:
-# those are agents that read code and comment, this is a build. A reviewer being
-# unable to run the suite should never again mean the suite went unrun.
+# The build. Kept separate from the reviewer in claude-auto-pr-once.yml: that
+# is an agent that reads code and comments; this proves the suite ran green.
 name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
+
+# Some optimizer tests read times as local wall-clock, written for Jonny's
+# home timezone. Pin it so they don't depend on the runner (UTC).
+env:
+  TZ: America/Chicago
 
 # Read-only: this job builds and tests, it never writes to the repo.
 permissions:
@@ -31,15 +29,11 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
-      # Both interpreters are reported, not just the first to fail — the point
-      # of the matrix is to tell them apart.
+      # Report both interpreters, not just the first to fail.
       fail-fast: false
       matrix:
-        # CLAUDE.md's cloud-environment note says 3.14.2 and the image's 3.13 are
-        # *both* healthy states, and that "the lockfile pins identical package
-        # versions on both interpreters". Nothing tested that claim until now.
         # 3.14 is the local pin in `.python-version`; 3.13 is the documented
-        # fallback and the floor set by `requires-python`.
+        # cloud fallback and the floor set by `requires-python`.
         python-version: ["3.13", "3.14"]
 
     steps:
@@ -56,12 +50,18 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Install dependencies
-        # --locked fails rather than silently re-resolving, so a lockfile that
-        # has drifted from pyproject.toml is itself a CI failure. Installs the
-        # `dev` group (pytest, ruff) by default.
+        # --locked fails rather than silently re-resolving: if this fails,
+        # pyproject.toml and uv.lock disagree — run `uv lock` and commit uv.lock.
+        # Installs the `dev` group (pytest, ruff) by default.
         run: uv sync --locked
 
+      - name: Shared files
+        # Fails with "shared file changed" if a devkit-managed file was edited
+        # here: edit it in nba-dfs-devkit and run sync.py.
+        run: uv run python .claude/check_shared.py
+
       - name: ruff
+        # To fix: `uv run ruff check . --fix`, then `# noqa: <code>` for the rest.
         run: uv run ruff check .
 
       - name: pytest

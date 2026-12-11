@@ -1,4 +1,5 @@
 #!/bin/bash
+# Managed by nba-dfs-devkit — edit there, then run sync.py
 # SessionStart hook: bootstrap the Python env for Claude Code cloud sessions.
 #
 # Cloud network facts this script is built around (verified 2026-07):
@@ -52,7 +53,7 @@ if [ "$(printf '%s\n' "$MIN_UV" "${uv_ver:-0}" | sort -V | head -1)" != "$MIN_UV
 fi
 
 # --- 2. Interpreter + dependencies -------------------------------------------
-PIN="$(cat .python-version 2>/dev/null || echo 3.14.2)"
+PIN="$(cat .python-version 2>/dev/null || echo 3.14)"
 FALLBACK="3.13"  # newest system Python in the cloud image
 
 if uv python find "$PIN" >/dev/null 2>&1 || uv python install "$PIN" >/dev/null 2>&1; then

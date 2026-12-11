@@ -12,13 +12,13 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from conftest import (
     DUPLICATE_DK_ID_SALARY,
     MAIN_SLATE,
     OFF_SLATE_GAME_SALARY,
     rediscover,
 )
+
 from nba_dfs_stats_lab.db.connection import get_connection
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "verify_phase4.py"

@@ -24,7 +24,6 @@ from nba_dfs_stats_lab.ingest.crosswalk import (
     apply_approvals,
     clear_crosswalk,
     coverage,
-    main as crosswalk_main,
     match_players,
     normalize_name,
     read_approvals,
@@ -32,6 +31,9 @@ from nba_dfs_stats_lab.ingest.crosswalk import (
     unmatched_report,
     write_crosswalk,
     write_review_csv,
+)
+from nba_dfs_stats_lab.ingest.crosswalk import (
+    main as crosswalk_main,
 )
 
 # (ops player_id, ops PLAYER_NAME)

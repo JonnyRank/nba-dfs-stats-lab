@@ -11,17 +11,6 @@ import sqlite3
 
 import pytest
 
-from nba_dfs_stats_lab.db.connection import get_connection
-from nba_dfs_stats_lab.db.schema import init_db
-from nba_dfs_stats_lab.ingest.orchestrator import (
-    SlateSources,
-    Status,
-    backfill,
-    discover_slates,
-    ingest_day,
-    ingest_slate,
-    main,
-)
 # pytest's default (prepend) import mode puts tests/ on sys.path, so conftest is
 # importable by name — the shared fixtures' helpers live there.
 from conftest import (
@@ -34,6 +23,18 @@ from conftest import (
     WARNS_AND_FAILS_SALARY,
     projection_rows,
     rediscover,
+)
+
+from nba_dfs_stats_lab.db.connection import get_connection
+from nba_dfs_stats_lab.db.schema import init_db
+from nba_dfs_stats_lab.ingest.orchestrator import (
+    SlateSources,
+    Status,
+    backfill,
+    discover_slates,
+    ingest_day,
+    ingest_slate,
+    main,
 )
 
 

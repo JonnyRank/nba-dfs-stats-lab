@@ -22,7 +22,10 @@ from pathlib import Path
 from nba_dfs_stats_lab.config import OPS_DB, PROJECTIONS_DIR
 from nba_dfs_stats_lab.db.connection import attach_ops, get_connection
 from nba_dfs_stats_lab.db.schema import TABLES, init_db
-from nba_dfs_stats_lab.ingest.filenames import build_slate_id, parse_projections_filename
+from nba_dfs_stats_lab.ingest.filenames import (
+    build_slate_id,
+    parse_projections_filename,
+)
 from nba_dfs_stats_lab.ingest.projections import ingest_projections
 
 _failures: list[str] = []
