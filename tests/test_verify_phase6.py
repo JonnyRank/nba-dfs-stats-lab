@@ -427,7 +427,11 @@ def test_write_with_slate_is_refused_and_writes_nothing(verify, monkeypatch, tmp
 def test_a_second_slate_is_untouched_by_a_scoped_module_write(tmp_path):
     # The counterpart: the module CLI *does* scope correctly, which is where
     # the refusal above points. Proven at the API level.
-    from nba_dfs_stats_lab.ingest.reconcile import apply_corrections, reconcile, write_audit
+    from nba_dfs_stats_lab.ingest.reconcile import (
+        apply_corrections,
+        reconcile,
+        write_audit,
+    )
 
     db_path, ops_path = build_db(tmp_path)
     conn = sqlite3.connect(db_path, uri=True)
