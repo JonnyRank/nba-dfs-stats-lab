@@ -18,6 +18,6 @@ Still open from Phase 6: 2026-01-25 DAL/MIL (36 rows, `no_ops_game`, Jonny inves
 
 | Spec | Title | Status |
 |------|-------|--------|
-| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | IN PROGRESS |
+| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | DONE ✓ (PR #12) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED (one-line rationale)
