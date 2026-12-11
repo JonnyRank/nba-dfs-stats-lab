@@ -24,7 +24,7 @@ slate_id = f"{date}_classic_{slate_type}"
 ```
 
 `game_style` is always `classic` this phase (Showdown is out of scope).
-`slate_type` ∈ `{main, early, turbo, afternoon, night, late}` — always lowercase. (`late` added Phase 3; see Decisions.)
+`slate_type` ∈ `{main, early, turbo, afternoon, night, late}` — always lowercase. (`late` added Phase 3; see *Decisions / notes* in [STATUS-HISTORY.md](../STATUS-HISTORY.md).)
 
 ---
 
