@@ -20,5 +20,6 @@ Still open from Phase 6: 2026-01-25 DAL/MIL (36 rows, `no_ops_game`, Jonny inves
 |------|-------|--------|
 | R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | DONE ✓ (PR #12) |
 | R-2 | devkit follow-ups (worktree local settings, hook-mode check, TZ comment, manifest errors, full-review concurrency, jship from Dev) | DONE ✓ (PR #14) |
+| R-3 | merge without prompts, status in the PR, /jspec | DONE ✓ (PR #16) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED (one-line rationale)
